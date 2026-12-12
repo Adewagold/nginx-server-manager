@@ -111,9 +111,11 @@
 
 <style>
 .log-content {
-    background: #1e1e1e;
-    color: #f8f8f2;
-    font-family: 'Courier New', monospace;
+    background: #010409;
+    border: 1px solid var(--nsm-border);
+    border-radius: var(--nsm-radius-sm);
+    color: var(--nsm-text-2);
+    font-family: var(--nsm-mono);
     font-size: 13px;
     max-height: 500px;
     overflow-y: auto;
@@ -129,53 +131,53 @@
 }
 
 .log-entry:hover {
-    background-color: #2d2d2d;
+    background-color: var(--nsm-raised);
 }
 
 .log-entry.status-2xx {
-    border-left-color: #28a745;
+    border-left-color: var(--nsm-success);
 }
 
 .log-entry.status-3xx {
-    border-left-color: #17a2b8;
+    border-left-color: var(--nsm-info);
 }
 
 .log-entry.status-4xx {
-    border-left-color: #ffc107;
+    border-left-color: var(--nsm-warning);
 }
 
 .log-entry.status-5xx {
-    border-left-color: #dc3545;
+    border-left-color: var(--nsm-danger);
 }
 
 .log-entry.error-level {
-    border-left-color: #dc3545;
+    border-left-color: var(--nsm-danger);
 }
 
 .log-entry.warn-level {
-    border-left-color: #ffc107;
+    border-left-color: var(--nsm-warning);
 }
 
 .log-entry.info-level {
-    border-left-color: #17a2b8;
+    border-left-color: var(--nsm-info);
 }
 
 .log-timestamp {
-    color: #6272a4;
+    color: var(--nsm-muted);
     font-weight: bold;
 }
 
 .log-ip {
-    color: #50fa7b;
+    color: var(--nsm-text);
 }
 
 .log-method {
-    color: #8be9fd;
+    color: var(--nsm-info);
     font-weight: bold;
 }
 
 .log-path {
-    color: #ffb86c;
+    color: #FFA657;
 }
 
 .log-status {
@@ -183,23 +185,23 @@
 }
 
 .log-status.status-2xx {
-    color: #50fa7b;
+    color: var(--nsm-success);
 }
 
 .log-status.status-3xx {
-    color: #8be9fd;
+    color: var(--nsm-info);
 }
 
 .log-status.status-4xx {
-    color: #f1fa8c;
+    color: var(--nsm-warning);
 }
 
 .log-status.status-5xx {
-    color: #ff5555;
+    color: var(--nsm-danger);
 }
 
 .log-size {
-    color: #bd93f9;
+    color: #D2A8FF;
 }
 
 .log-level {
@@ -208,29 +210,29 @@
 }
 
 .log-level.error {
-    color: #ff5555;
+    color: var(--nsm-danger);
 }
 
 .log-level.warn {
-    color: #f1fa8c;
+    color: var(--nsm-warning);
 }
 
 .log-level.info {
-    color: #8be9fd;
+    color: var(--nsm-info);
 }
 
 .log-message {
-    color: #f8f8f2;
+    color: var(--nsm-text-2);
 }
 
 .log-user-agent {
-    color: #6272a4;
+    color: var(--nsm-muted);
     font-style: italic;
 }
 
 .empty-logs {
     text-align: center;
-    color: #6272a4;
+    color: var(--nsm-muted);
     padding: 2rem;
 }
 </style>

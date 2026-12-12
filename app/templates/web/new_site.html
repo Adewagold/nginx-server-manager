@@ -552,10 +552,10 @@ document.getElementById('upstreamUrl')?.addEventListener('input', updateFormProg
 
 /* Modern Card */
 .modern-card {
-    background: white;
+    background: var(--nsm-surface);
     border-radius: 1.5rem;
-    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
-    border: none;
+    box-shadow: none;
+    border: 1px solid var(--nsm-border);
     overflow: visible;
 }
 
@@ -566,13 +566,13 @@ document.getElementById('upstreamUrl')?.addEventListener('input', updateFormProg
 
 .form-progress .progress {
     height: 6px;
-    background: #e2e8f0;
+    background: var(--nsm-border-strong);
     border-radius: 3px;
     overflow: hidden;
 }
 
 .form-progress .progress-bar {
-    background: linear-gradient(90deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    background: var(--nsm-accent);
     transition: width 0.5s ease;
 }
 
@@ -580,7 +580,7 @@ document.getElementById('upstreamUrl')?.addEventListener('input', updateFormProg
 .form-section {
     margin-bottom: 2.5rem;
     padding-bottom: 2rem;
-    border-bottom: 1px solid #f1f5f9;
+    border-bottom: 1px solid var(--nsm-border);
 }
 
 .form-section:last-of-type {
@@ -604,8 +604,8 @@ document.getElementById('upstreamUrl')?.addEventListener('input', updateFormProg
     justify-content: center;
     width: 32px;
     height: 32px;
-    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
-    color: white;
+    background: var(--nsm-accent);
+    color: var(--nsm-on-accent);
     border-radius: 50%;
     font-size: 0.9rem;
     font-weight: 700;
@@ -613,17 +613,18 @@ document.getElementById('upstreamUrl')?.addEventListener('input', updateFormProg
 
 /* Modern Inputs */
 .modern-input {
-    border: 2px solid #e2e8f0;
+    border: 2px solid var(--nsm-border-strong);
     border-radius: 0.75rem;
     padding: 0.75rem 1rem;
     font-size: 1rem;
-    transition: all 0.3s ease;
-    background: white;
+    transition: all 0.15s ease;
+    background: var(--nsm-bg);
+    color: var(--nsm-text);
 }
 
 .modern-input:focus {
     border-color: var(--primary-color);
-    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+    box-shadow: 0 0 0 4px rgba(63, 185, 80, 0.1);
     outline: none;
 }
 
@@ -639,8 +640,8 @@ document.getElementById('upstreamUrl')?.addEventListener('input', updateFormProg
 /* Site Type Cards */
 
 .site-type-card {
-    background: white;
-    border: 3px solid #f1f5f9;
+    background: var(--nsm-surface);
+    border: 3px solid var(--nsm-border);
     border-radius: 1rem;
     padding: 1.5rem;
     cursor: pointer;
@@ -652,13 +653,12 @@ document.getElementById('upstreamUrl')?.addEventListener('input', updateFormProg
 
 .site-type-card:hover {
     border-color: var(--primary-color);
-    transform: translateY(-4px);
-    box-shadow: 0 12px 24px rgba(99, 102, 241, 0.15);
+    box-shadow: none;
 }
 
 .site-type-card.selected {
     border-color: var(--primary-color);
-    background: linear-gradient(135deg, rgba(99, 102, 241, 0.05) 0%, rgba(139, 92, 246, 0.05) 100%);
+    background: rgba(63, 185, 80, 0.08);
 }
 
 .site-type-card .type-check {
@@ -686,19 +686,21 @@ document.getElementById('upstreamUrl')?.addEventListener('input', updateFormProg
     align-items: center;
     justify-content: center;
     font-size: 1.5rem;
-    color: white;
+    color: var(--nsm-text-2);
+    background: var(--nsm-raised);
+    border: 1px solid var(--nsm-border-strong);
 }
 
 .type-icon.static {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: var(--nsm-text-2);
 }
 
 .type-icon.proxy {
-    background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+    color: var(--nsm-info);
 }
 
 .type-icon.balancer {
-    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    color: var(--nsm-warning);
 }
 
 .type-title {
@@ -717,17 +719,17 @@ document.getElementById('upstreamUrl')?.addEventListener('input', updateFormProg
 
 /* Configuration Cards */
 .config-card {
-    background: #f8fafc;
-    border: 2px solid #e2e8f0;
+    background: var(--nsm-raised);
+    border: 2px solid var(--nsm-border-strong);
     border-radius: 0.75rem;
     overflow: hidden;
     margin-bottom: 1rem;
 }
 
 .config-header {
-    background: white;
+    background: var(--nsm-surface);
     padding: 1rem 1.25rem;
-    border-bottom: 2px solid #e2e8f0;
+    border-bottom: 2px solid var(--nsm-border-strong);
     font-weight: 600;
     color: var(--text-primary);
     display: flex;
@@ -751,7 +753,7 @@ document.getElementById('upstreamUrl')?.addEventListener('input', updateFormProg
 }
 
 .alert-modern code {
-    background: rgba(99, 102, 241, 0.1);
+    background: rgba(63, 185, 80, 0.1);
     color: var(--primary-color);
     padding: 0.125rem 0.375rem;
     border-radius: 0.25rem;
@@ -761,7 +763,7 @@ document.getElementById('upstreamUrl')?.addEventListener('input', updateFormProg
 /* Advanced Toggle */
 .advanced-toggle {
     padding: 1rem;
-    background: #f8fafc;
+    background: var(--nsm-raised);
     border-radius: 0.75rem;
     margin-bottom: 1rem;
 }
@@ -769,7 +771,7 @@ document.getElementById('upstreamUrl')?.addEventListener('input', updateFormProg
 .modern-check .form-check-input {
     width: 1.25rem;
     height: 1.25rem;
-    border: 2px solid #cbd5e1;
+    border: 2px solid var(--nsm-border-strong);
     border-radius: 0.375rem;
 }
 
@@ -792,25 +794,25 @@ document.getElementById('upstreamUrl')?.addEventListener('input', updateFormProg
 
 /* Code Editor */
 .code-editor {
-    font-family: 'Fira Code', 'Consolas', monospace;
+    font-family: var(--nsm-mono);
     font-size: 0.9rem;
-    background: #1e293b;
-    color: #e2e8f0;
+    background: #010409;
+    color: var(--nsm-text-2);
     border: none;
     border-radius: 0.75rem;
     padding: 1rem;
 }
 
 .code-editor:focus {
-    background: #1e293b;
-    color: #e2e8f0;
-    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+    background: #010409;
+    color: var(--nsm-text-2);
+    box-shadow: 0 0 0 4px rgba(63, 185, 80, 0.1);
 }
 
 /* Form Actions */
 .form-actions {
     padding-top: 2rem;
-    border-top: 2px solid #f1f5f9;
+    border-top: 2px solid var(--nsm-border);
     margin-top: 2rem;
 }
 

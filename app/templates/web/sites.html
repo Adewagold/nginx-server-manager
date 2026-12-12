@@ -125,7 +125,7 @@
         border-bottom: 1px solid var(--border-color);
         transition: all 0.3s ease;
         position: relative;
-        background: white;
+        background: var(--nsm-surface);
     }
     
     .site-list-item:last-child {
@@ -133,9 +133,8 @@
     }
     
     .site-list-item:hover {
-        background: linear-gradient(90deg, rgba(99, 102, 241, 0.02) 0%, rgba(139, 92, 246, 0.02) 100%);
-        transform: translateX(4px);
-        box-shadow: inset 4px 0 0 var(--primary-color);
+        background: var(--nsm-raised);
+        box-shadow: inset 2px 0 0 var(--nsm-accent);
     }
     
     .site-icon {
@@ -152,7 +151,7 @@
     }
     
     .site-icon.static {
-        background: rgba(99, 102, 241, 0.1);
+        background: var(--nsm-raised);
         color: var(--primary-color);
     }
     
@@ -166,9 +165,7 @@
         color: var(--warning-color);
     }
     
-    .site-list-item:hover .site-icon {
-        transform: scale(1.1);
-    }
+
     
     .site-info {
         flex: 1;
@@ -283,7 +280,7 @@
         padding: 0.5rem;
         border-radius: 0.5rem;
         border: 1px solid var(--border-color);
-        background: white;
+        background: var(--nsm-raised);
         color: var(--text-secondary);
         transition: all 0.2s ease;
         display: flex;
@@ -297,7 +294,7 @@
     .site-action-btn:hover {
         border-color: var(--primary-color);
         color: var(--primary-color);
-        background: rgba(99, 102, 241, 0.05);
+        background: var(--nsm-raised);
         transform: translateY(-1px);
     }
     
@@ -352,7 +349,7 @@
     }
     
     .site-type-label.static {
-        background: rgba(99, 102, 241, 0.1);
+        background: var(--nsm-raised);
         color: var(--primary-color);
     }
     
