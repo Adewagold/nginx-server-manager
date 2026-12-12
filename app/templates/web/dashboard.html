@@ -322,7 +322,7 @@ async function loadSystemStatus() {
 
 async function loadSSLCerts() {
     try {
-        const response = await fetchWithAuth('/api/ssl/');
+        const response = await fetchWithAuth('/api/ssl/certificates');
         if (response.ok) {
             const data = await response.json();
             dashboardData.sslCerts = data.certificates || [];

@@ -3,7 +3,7 @@ JWT Authentication system for the Nginx Site Manager.
 Handles user authentication, token generation, and security middleware with enhanced security features.
 """
 
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from typing import Optional, Dict, Any, List, Set
 import secrets
 import logging
@@ -146,7 +146,7 @@ class AuthManager:
                 "username": username,
                 "role": "admin",
                 "permissions": ["read", "write", "admin"],
-                "login_time": datetime.utcnow().isoformat(),
+                "login_time": datetime.now(timezone.utc).isoformat(),
                 "client_ip": client_ip
             }
         else:
@@ -170,7 +170,7 @@ class AuthManager:
     def create_access_token(self, data: Dict[str, Any], expires_delta: Optional[timedelta] = None) -> str:
         """Create a JWT access token with enhanced security."""
         to_encode = data.copy()
-        current_time = datetime.utcnow()
+        current_time = datetime.now(timezone.utc)
         
         if expires_delta:
             expire = current_time + expires_delta
@@ -264,7 +264,7 @@ class AuthManager:
             
             # Check if token is expired (additional check)
             exp = payload.get("exp")
-            if exp and datetime.utcnow() > datetime.fromtimestamp(exp):
+            if exp and datetime.now(timezone.utc) > datetime.fromtimestamp(exp, tz=timezone.utc):
                 self.threat_detector.log_security_event(SecurityEvent(
                     event_type="expired_token_used",
                     severity="low",
@@ -276,7 +276,7 @@ class AuthManager:
             
             # Check not before time
             nbf = payload.get("nbf")
-            if nbf and datetime.utcnow() < datetime.fromtimestamp(nbf):
+            if nbf and datetime.now(timezone.utc) < datetime.fromtimestamp(nbf, tz=timezone.utc):
                 return None
             
             return payload
@@ -359,13 +359,13 @@ class SessionManager:
         self.user_sessions: Dict[str, List[str]] = {}  # username -> list of session_ids
         
         # Start background cleanup task
-        self._last_cleanup = datetime.utcnow()
+        self._last_cleanup = datetime.now(timezone.utc)
     
     def create_session(self, username: str, token: str, client_ip: str = "unknown", 
                       user_agent: str = None) -> str:
         """Create a new user session with security tracking."""
         session_id = generate_secure_token(32)
-        current_time = datetime.utcnow()
+        current_time = datetime.now(timezone.utc)
         
         # Enforce maximum concurrent sessions per user
         if username in self.user_sessions:
@@ -411,7 +411,7 @@ class SessionManager:
         if not session:
             return None
         
-        current_time = datetime.utcnow()
+        current_time = datetime.now(timezone.utc)
         
         # Check if session is expired
         timeout_minutes = getattr(self.config.security, 'session_timeout', 30)
@@ -504,7 +504,7 @@ class SessionManager:
     
     def cleanup_expired_sessions(self):
         """Clean up expired sessions and old revoked tokens."""
-        current_time = datetime.utcnow()
+        current_time = datetime.now(timezone.utc)
         
         # Only run cleanup every 5 minutes
         if current_time - self._last_cleanup < timedelta(minutes=5):
