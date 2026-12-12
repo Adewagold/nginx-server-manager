@@ -209,12 +209,14 @@ If running behind nginx or another reverse proxy:
 # /etc/nginx/sites-available/nginx-manager
 server {
     listen 80;
+    listen [::]:80;
     server_name your-domain.com;
     return 301 https://$host$request_uri;
 }
 
 server {
     listen 443 ssl;
+    listen [::]:443 ssl;
     http2 on;
     server_name your-domain.com;
     
