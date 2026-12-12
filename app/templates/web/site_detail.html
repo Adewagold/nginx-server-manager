@@ -72,8 +72,8 @@
 
 <style>
     .site-detail-card {
-        background: white;
-        border-radius: 1rem;
+        background: var(--nsm-surface);
+        border-radius: var(--nsm-radius);
         box-shadow: var(--shadow-md);
         border: 1px solid var(--border-color);
         transition: all 0.3s ease;
@@ -81,7 +81,7 @@
     }
     
     .site-detail-header {
-        background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+        background: var(--nsm-raised);
         border-bottom: 1px solid var(--border-color);
         padding: 1.5rem;
     }
@@ -91,7 +91,7 @@
         align-items: center;
         gap: 0.5rem;
         padding: 0.5rem 1rem;
-        border-radius: 9999px;
+        border-radius: 4px;
         font-weight: 600;
         font-size: 0.875rem;
     }
@@ -111,7 +111,7 @@
         align-items: center;
         gap: 0.5rem;
         padding: 0.5rem 1rem;
-        border-radius: 9999px;
+        border-radius: 4px;
         font-weight: 600;
         font-size: 0.875rem;
     }
@@ -122,7 +122,7 @@
     }
     
     .ssl-status-indicator.inactive {
-        background: rgba(100, 116, 139, 0.1);
+        background: var(--nsm-raised);
         color: var(--text-secondary);
     }
     
@@ -166,18 +166,18 @@
     }
     
     .config-section {
-        background: white;
-        border-radius: 1rem;
+        background: var(--nsm-surface);
+        border-radius: var(--nsm-radius);
         box-shadow: var(--shadow-md);
         border: 1px solid var(--border-color);
         margin-bottom: 2rem;
     }
     
     .config-section-header {
-        background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+        background: var(--nsm-raised);
         border-bottom: 1px solid var(--border-color);
         padding: 1.25rem 1.5rem;
-        border-radius: 1rem 1rem 0 0;
+        border-radius: 0;
     }
     
     .config-section-title {
@@ -192,11 +192,12 @@
     }
     
     .nginx-config {
-        background: #1e293b;
-        color: #e2e8f0;
+        background: #010409;
+        border: 1px solid var(--nsm-border);
+        color: var(--nsm-text-2);
         padding: 1.5rem;
         border-radius: 0.5rem;
-        font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+        font-family: var(--nsm-mono);
         font-size: 0.875rem;
         line-height: 1.5;
         overflow-x: auto;
@@ -223,7 +224,7 @@
     }
     
     .type-icon.static {
-        background: rgba(99, 102, 241, 0.1);
+        background: var(--nsm-raised);
         color: var(--primary-color);
     }
     

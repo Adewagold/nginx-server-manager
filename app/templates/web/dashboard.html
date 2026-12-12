@@ -16,7 +16,7 @@
                 </p>
             </div>
             <div class="col-md-6 text-md-end">
-                <button class="btn btn-primary me-2" onclick="refreshDashboard()">
+                <button class="btn btn-secondary me-2" onclick="refreshDashboard()">
                     <i class="fas fa-sync-alt"></i>
                     <span>Refresh</span>
                 </button>
@@ -199,12 +199,7 @@
     
     /* Hover effects for interactive elements */
     .stat-card {
-        cursor: pointer;
-        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-    
-    .stat-card:hover {
-        transform: translateY(-8px) scale(1.02);
+        transition: var(--transition-all);
     }
     
     /* Site list styling */
@@ -222,8 +217,7 @@
     }
     
     .site-list-item:hover {
-        background: linear-gradient(90deg, rgba(99, 102, 241, 0.05) 0%, rgba(139, 92, 246, 0.05) 100%);
-        padding-left: 1.5rem;
+        background: var(--nsm-raised);
     }
     
     .site-info {
@@ -385,15 +379,13 @@ function updateNginxStatus() {
     if (dashboardData.systemStatus && dashboardData.systemStatus.nginx) {
         const isRunning = dashboardData.systemStatus.nginx.running;
         
-        if (isRunning) {
-            statusElement.innerHTML = '<i class="fas fa-check"></i>';
-            statusElement.style.color = 'white';
-            card.style.background = 'linear-gradient(135deg, #10b981 0%, #059669 100%)';
-        } else {
-            statusElement.innerHTML = '<i class="fas fa-times"></i>';
-            statusElement.style.color = 'white';
-            card.style.background = 'linear-gradient(135deg, #ef4444 0%, #dc2626 100%)';
-        }
+        // Word + glyph, never colour alone; border carries the state colour
+        const tone = isRunning ? 'var(--nsm-success)' : 'var(--nsm-danger)';
+        statusElement.innerHTML = isRunning
+            ? '<span aria-hidden="true">●</span> running'
+            : '<span aria-hidden="true">○</span> stopped';
+        statusElement.style.color = tone;
+        card.style.borderColor = tone;
     }
 }
 
