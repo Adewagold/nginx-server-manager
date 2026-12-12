@@ -126,8 +126,9 @@ class DatabaseConfig(BaseSettings):
 class Config:
     """Main configuration class that loads and validates all settings."""
     
-    def __init__(self, config_file: str = "config.yaml"):
-        self.config_file = config_file
+    def __init__(self, config_file: Optional[str] = None):
+        # NSM_CONFIG lets tests and non-standard installs point at another file.
+        self.config_file = config_file or os.environ.get("NSM_CONFIG", "config.yaml")
         self._load_config()
     
     def _load_config(self):
@@ -273,7 +274,7 @@ def reload_config():
     config = Config()
 
 
-def init_config(config_file: str = "config.yaml"):
+def init_config(config_file: Optional[str] = None):
     """Initialize configuration with a specific file."""
     global config
     config = Config(config_file)

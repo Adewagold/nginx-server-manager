@@ -12,7 +12,7 @@ from typing import Dict, Any
 from fastapi import FastAPI, HTTPException, status, Depends, Request, Form
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
-from fastapi.responses import HTMLResponse, RedirectResponse
+from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.security import HTTPBearer
 from jose import jwt
@@ -259,7 +259,7 @@ async def health_check():
 async def not_found_handler(request: Request, exc: HTTPException):
     """Custom 404 handler."""
     if request.url.path.startswith("/api/"):
-        return {"detail": "Not found"}
+        return JSONResponse(status_code=404, content={"detail": "Not found"})
     return templates.TemplateResponse("404.html", {"request": request}, status_code=404)
 
 
@@ -268,7 +268,7 @@ async def internal_error_handler(request: Request, exc: HTTPException):
     """Custom 500 handler."""
     logger.error(f"Internal server error: {exc}")
     if request.url.path.startswith("/api/"):
-        return {"detail": "Internal server error"}
+        return JSONResponse(status_code=500, content={"detail": "Internal server error"})
     return templates.TemplateResponse("500.html", {"request": request}, status_code=500)
 
 
