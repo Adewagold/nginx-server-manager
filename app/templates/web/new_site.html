@@ -49,7 +49,7 @@
                                         <i class="fas fa-tag text-primary me-2"></i>Site Name *
                                     </label>
                                     <input type="text" class="form-control modern-input" id="siteName" name="name" required
-                                           pattern="^[a-zA-Z0-9_-]+$" 
+                                           pattern="[a-zA-Z0-9_\-]+" 
                                            title="Only letters, numbers, hyphens, and underscores allowed"
                                            placeholder="my-website">
                                     <div class="form-text">
@@ -205,7 +205,36 @@
                             </div>
                         </div>
 
-                        <!-- Step 4: Advanced Configuration (Optional) -->
+                        <!-- Step 4: HTTPS (Optional) -->
+                        <div class="form-section">
+                            <div class="advanced-toggle">
+                                <div class="form-check modern-check">
+                                    <input class="form-check-input" type="checkbox" id="enableHttps">
+                                    <label class="form-check-label" for="enableHttps">
+                                        <i class="fas fa-lock text-secondary me-2"></i>
+                                        <span>Enable HTTPS with a free Let's Encrypt certificate</span>
+                                    </label>
+                                </div>
+                            </div>
+                            <div id="httpsOptions" class="collapse-section" style="display: none;">
+                                <div class="config-card">
+                                    <div class="config-body">
+                                        <div class="mb-3">
+                                            <label for="sslEmail" class="form-label">Email for Let's Encrypt *</label>
+                                            <input type="email" class="form-control modern-input" id="sslEmail"
+                                                   placeholder="admin@example.com" autocomplete="email">
+                                            <div class="form-text">
+                                                The site is enabled automatically. The domain's DNS must already point at this
+                                                server; if the certificate can't be issued, the site still works over HTTP and you
+                                                can retry from its edit page.
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 5: Advanced Configuration (Optional) -->
                         <div class="form-section">
                             <div class="advanced-toggle">
                                 <div class="form-check modern-check">
@@ -323,7 +352,11 @@ function setupFormHandling() {
         
         const submitBtn = e.submitter;
         const originalContent = submitBtn.innerHTML;
-        const action = submitBtn.name === 'action' ? submitBtn.value : 'create';
+        const wantsHttps = document.getElementById('enableHttps').checked;
+        const sslEmail = document.getElementById('sslEmail').value.trim();
+        // A certificate can only be issued for a live site, so HTTPS implies enabling it.
+        const action = wantsHttps ? 'create_and_enable'
+            : (submitBtn.name === 'action' ? submitBtn.value : 'create');
         
         // Show loading state
         submitBtn.disabled = true;
@@ -334,6 +367,10 @@ function setupFormHandling() {
             
             // Validate required fields based on site type
             if (!validateFormData(formData)) {
+                return;
+            }
+            if (wantsHttps && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(sslEmail)) {
+                showToast('Error', "Enter a valid email for Let's Encrypt, or untick HTTPS", 'error');
                 return;
             }
             
@@ -359,16 +396,33 @@ function setupFormHandling() {
                     
                     if (!enableResponse.ok) {
                         const error = await enableResponse.json();
-                        showToast('Warning', 
-                            `Site created but failed to enable: ${error.detail}`, 
+                        showToast('Warning',
+                            `Site created but failed to enable: ${error.detail}`,
                             'warning');
+                        setTimeout(() => { window.location.href = `/sites/${site.id}`; }, 2500);
+                        return;
                     }
                 }
-                
-                showToast('Success', 
-                    `Site "${site.name}" ${action === 'create_and_enable' ? 'created and enabled' : 'created'} successfully`, 
-                    'success');
-                
+
+                let httpsError = null;
+                if (wantsHttps) {
+                    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Requesting certificate...';
+                    httpsError = await requestCertificate(site.id, sslEmail);
+                }
+
+                if (httpsError) {
+                    showToast('Warning',
+                        `Site "${site.name}" is live over HTTP, but HTTPS failed: ${httpsError} ` +
+                        'You can retry from the edit page.',
+                        'warning');
+                    setTimeout(() => { window.location.href = `/sites/${site.id}/edit`; }, 4000);
+                    return;
+                }
+
+                const done = wantsHttps ? 'created with HTTPS'
+                    : (action === 'create_and_enable' ? 'created and enabled' : 'created');
+                showToast('Success', `Site "${site.name}" ${done} successfully`, 'success');
+
                 // Redirect to sites list after a brief delay
                 setTimeout(() => {
                     window.location.href = '/sites';
@@ -387,6 +441,28 @@ function setupFormHandling() {
             submitBtn.innerHTML = originalContent;
         }
     });
+}
+
+// Returns null on success, or a message explaining why HTTPS was not enabled.
+async function requestCertificate(siteId, email) {
+    try {
+        const response = await fetchWithAuth(`/api/ssl/sites/${siteId}/enable`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email: email })
+        });
+        const result = await response.json().catch(() => ({}));
+        if (!response.ok) {
+            const detail = Array.isArray(result.detail)
+                ? result.detail.map(d => d.msg).join('; ') : result.detail;
+            return detail || `request failed (${response.status})`;
+        }
+        // The endpoint answers 200 with success:false when the certificate was
+        // issued but nginx could not be reconfigured.
+        return result.success === false ? (result.message || 'unknown error') : null;
+    } catch (error) {
+        return error.message;
+    }
 }
 
 function collectFormData() {
@@ -466,7 +542,16 @@ function validateFormData(formData) {
     return true;
 }
 
+function setupHttpsOption() {
+    const checkbox = document.getElementById('enableHttps');
+    const options = document.getElementById('httpsOptions');
+    checkbox.addEventListener('change', function() {
+        options.style.display = this.checked ? 'block' : 'none';
+    });
+}
+
 function setupAdvancedConfig() {
+    setupHttpsOption();
     const checkbox = document.getElementById('showAdvanced');
     const advancedConfig = document.getElementById('advancedConfig');
     
@@ -793,22 +878,6 @@ document.getElementById('upstreamUrl')?.addEventListener('input', updateFormProg
 }
 
 /* Code Editor */
-.code-editor {
-    font-family: var(--nsm-mono);
-    font-size: 0.9rem;
-    background: #010409;
-    color: var(--nsm-text-2);
-    border: none;
-    border-radius: 0.75rem;
-    padding: 1rem;
-}
-
-.code-editor:focus {
-    background: #010409;
-    color: var(--nsm-text-2);
-    box-shadow: 0 0 0 4px rgba(63, 185, 80, 0.1);
-}
-
 /* Form Actions */
 .form-actions {
     padding-top: 2rem;

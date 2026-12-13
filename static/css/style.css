@@ -676,3 +676,22 @@ pre {
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb { background: var(--nsm-border-strong); border-radius: 5px; border: 2px solid var(--nsm-bg); }
 ::-webkit-scrollbar-thumb:hover { background: #484F58; }
+
+/* Code editor textareas (custom nginx directives on create and edit) */
+.code-editor {
+  font-family: var(--nsm-mono);
+  font-size: 0.85rem;
+  line-height: 1.5;
+  background: #010409;
+  color: var(--nsm-text-2);
+  border: 1px solid var(--nsm-border);
+  border-radius: var(--nsm-radius-sm);
+  padding: 0.75rem 1rem;
+  tab-size: 4;
+}
+.code-editor:focus {
+  background: #010409;
+  color: var(--nsm-text-2);
+  border-color: var(--nsm-accent);
+  box-shadow: 0 0 0 3px rgba(63, 185, 80, 0.15);
+}

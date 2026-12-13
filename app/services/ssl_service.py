@@ -34,7 +34,12 @@ class SSLService:
     def __init__(self):
         self.config = get_config()
         self.site_model = get_site_model()
-        self.certbot_path = self._find_certbot()
+        # Don't fail at construction when certbot is missing: endpoints check
+        # is_certbot_available() and return a clear message instead of a 500.
+        try:
+            self.certbot_path = self._find_certbot()
+        except RuntimeError:
+            self.certbot_path = None
         # Use user-accessible directories
         import os
         self.home_dir = os.path.expanduser("~")
@@ -71,7 +76,7 @@ class SSLService:
     def is_certbot_available(self) -> bool:
         """Check if certbot is available."""
         try:
-            self._find_certbot()
+            self.certbot_path = self._find_certbot()
             return True
         except RuntimeError:
             return False

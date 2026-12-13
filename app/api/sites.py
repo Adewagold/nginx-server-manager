@@ -282,18 +282,21 @@ async def update_site(
                     detail="Failed to update site"
                 )
         
-        # Regenerate nginx configuration if the site is enabled
+        # Always regenerate the config file, so edits to a disabled site are
+        # not lost when it is enabled later. save_config runs `nginx -t` first.
         updated_site = site_model.get_by_id(site_id)
+        config_content = nginx_service.generate_config(updated_site)
+        success, message = nginx_service.save_config(site_id, config_content)
+        if not success:
+            # Put the database back so it matches the config file on disk.
+            if updates:
+                site_model.update(site_id, **{k: existing_site.get(k) for k in updates})
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail=f"Failed to update nginx configuration: {message}"
+            )
+
         if updated_site['enabled']:
-            # Generate new nginx configuration
-            config_content = nginx_service.generate_config(updated_site)
-            success, message = nginx_service.save_config(site_id, config_content)
-            if not success:
-                raise HTTPException(
-                    status_code=status.HTTP_400_BAD_REQUEST,
-                    detail=f"Failed to update nginx configuration: {message}"
-                )
-            
             # Test and reload nginx to apply changes
             success, message = nginx_service.reload_nginx()
             if not success:
