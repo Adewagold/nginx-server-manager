@@ -1,4 +1,5 @@
 """Issue #8: the Advanced box's custom_config was stored but never rendered."""
+import re
 import shutil
 import subprocess
 import textwrap
@@ -71,7 +72,10 @@ def test_rendered_config_passes_nginx_t(site_type, tmp_path):
     # nginx -t opens log files and creates temp dirs, so keep everything in
     # tmp_path; CI runs as a normal user that can't write to /var/log or /var/lib.
     site_conf = tmp_path / "site.conf"
-    site_conf.write_text(render(site_type).replace("/var/log/nginx/", f"{tmp_path}/"))
+    # nginx -t also binds the listen ports; a normal user can't bind port 80.
+    conf = render(site_type).replace("/var/log/nginx/", f"{tmp_path}/")
+    conf = re.sub(r"listen (\[::\]:)?80;", r"listen \g<1>18080;", conf)
+    site_conf.write_text(conf)
     temp_dirs = "\n".join(
         f"    {kind}_temp_path {tmp_path}/{kind};"
         for kind in ("client_body", "proxy", "fastcgi", "uwsgi", "scgi"))
