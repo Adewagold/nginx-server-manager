@@ -179,6 +179,24 @@
                 </div>
             </div>
 
+            <!-- Advanced Configuration Section -->
+            <div class="config-section mb-4">
+                <div class="config-section-header">
+                    <h4 class="config-section-title">
+                        <i class="fas fa-code me-2"></i>Advanced Configuration
+                    </h4>
+                </div>
+                <div class="config-section-body">
+                    <label for="customConfig" class="form-label">Custom nginx directives</label>
+                    <textarea class="form-control code-editor" id="customConfig" rows="8" spellcheck="false"
+                              placeholder="# Added inside this site's server block, for example:&#10;# client_max_body_size 100M;&#10;# location /auth { proxy_pass http://127.0.0.1:3000; }"></textarea>
+                    <small class="text-muted d-block mt-1">
+                        Added inside the site's <code>server { }</code> block. The whole config is checked with
+                        <code>nginx -t</code> before saving; if it fails, nothing is changed.
+                    </small>
+                </div>
+            </div>
+
             <!-- SSL Configuration Section -->
             <div class="config-section mb-4">
                 <div class="config-section-header">
@@ -390,6 +408,8 @@ function populateForm(siteData) {
         }
     }
     
+    document.getElementById('customConfig').value = config.custom_config || '';
+
     // SSL Configuration
     document.getElementById('sslEnabled').checked = siteData.ssl_enabled || false;
     updateSSLSection();
@@ -482,6 +502,9 @@ async function updateSite() {
         updateData.config.upstream_servers = servers;
     }
     
+    // Always send it (even empty) so clearing the box removes the directives.
+    updateData.config.custom_config = document.getElementById('customConfig').value.trim();
+
     try {
         const response = await fetchWithAuth(`/api/sites/${siteId}`, {
             method: 'PUT',
